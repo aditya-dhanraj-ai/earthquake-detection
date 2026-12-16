@@ -2,8 +2,8 @@ name: Keep Streamlit App Awake
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # Har 6 ghante me chalega
-  workflow_dispatch: # Taaki tum jab chaho manually test kar sako
+    - cron: '0 */6 * * *' 
+  workflow_dispatch: 
 
 jobs:
   wake-up:
@@ -21,7 +21,8 @@ jobs:
           with sync_playwright() as p:
               browser = p.chromium.launch()
               page = browser.new_page()
-              page.goto('https://streamlit.app', timeout=60000)
+              page.goto('https://earthquake-detection-xhafw3fzwze66gtpqkyc89.streamlit.app/', timeout=60000)
+
               page.wait_for_timeout(5000)
               btn = page.locator('button:has-text(\"Yes, get this app back up!\")')
               if btn.is_visible():
